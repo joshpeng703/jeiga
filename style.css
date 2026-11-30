@@ -170,7 +170,6 @@ nav a.current { font-weight: bold; text-decoration: none; color: var(--text); }
 /* ---------- EXPAND MARKERS (click a phrase to reveal more text) ---------- */
 .expand {
   margin: 0 0 1.25em;
-  interpolate-size: allow-keywords;  /* lets the opening slide smoothly in newer browsers */
 }
 
 /* The clickable words */
@@ -182,40 +181,11 @@ nav a.current { font-weight: bold; text-decoration: none; color: var(--text); }
   border-bottom: 1px dashed var(--accent);  /* dashed = "click to open", different from a link */
 }
 .expand summary::-webkit-details-marker { display: none; }
-
-/* A small arrow after the words that turns when opened */
-.expand summary::after {
-  content: " \2192";            /* right arrow */
-  display: inline-block;
-  margin-left: 0.15em;
-  transition: transform 0.3s ease;
-}
-.expand[open] summary::after { transform: rotate(90deg); }
-
 .expand summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* The hidden text fans out: slides open (newer browsers) and fades in (all browsers) */
-.expand::details-content {
-  height: 0;
-  overflow: hidden;
-  transition: height 0.4s ease, content-visibility 0.4s allow-discrete;
-}
-.expand[open]::details-content { height: auto; }
-
+/* The hidden text, shown instantly below when clicked */
 .expand-body {
   padding: 1em 0 0 1em;
   border-left: 2px solid #e6e3dd;
   margin-top: 0.75em;
-}
-.expand[open] .expand-body { animation: fan-out 0.45s ease; }
-
-@keyframes fan-out {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: none; }
-}
-
-/* Respect visitors who have asked their device to reduce motion */
-@media (prefers-reduced-motion: reduce) {
-  .expand::details-content, .expand summary::after { transition: none; }
-  .expand[open] .expand-body { animation: none; }
 }
