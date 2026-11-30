@@ -28,23 +28,61 @@
   <main>
 
     <!-- ===================== PHOTOS ===================== -->
-    <!-- To ADD a photo: put the file in the "photos" folder, then copy one whole
-         <img ...> line below and change the file name and description.
-         To make one photo bigger, add class="wide" (2 columns wide),
-         class="tall" (2 rows tall) or class="big" (both) to its <img> tag.
-         To change how many photos sit side by side, edit --photo-columns in style.css. -->
+    <!-- A little "file browser" window. Each photo is one <button class="file" ...> block:
+           data-src  = the photo file to open
+           data-name = the file name shown under the icon and on the preview window
+           data-alt  = a short description, read aloud to people using screen readers
+         Double-click opens a photo (single tap on phones). -->
     <section id="photos">
       <h2>Photos</h2>
-      <p class="placeholder">[PLACEHOLDER] One line about your photos, or delete this paragraph.</p>
-      <div class="photo-grid">
-        <img src="photos/example-1.svg" alt="[PLACEHOLDER] describe the photo" class="big">
-        <img src="photos/example-2.svg" alt="[PLACEHOLDER] describe the photo">
-        <img src="photos/example-3.svg" alt="[PLACEHOLDER] describe the photo">
-        <img src="photos/example-4.svg" alt="[PLACEHOLDER] describe the photo" class="wide">
-        <img src="photos/example-5.svg" alt="[PLACEHOLDER] describe the photo">
-        <img src="photos/example-6.svg" alt="[PLACEHOLDER] describe the photo">
+
+      <div class="finder" role="group" aria-label="Photos folder">
+        <div class="finder-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="finder-title">Photos</span>
+          <span class="finder-count">6 items</span>
+        </div>
+        <div class="finder-files">
+          <button class="file" type="button" data-src="photos/example-1.svg" data-name="example-1.jpg" data-alt="[PLACEHOLDER] describe the photo">
+            <img src="photos/example-1.svg" alt="" loading="lazy">
+            <span>example-1.jpg</span>
+          </button>
+          <button class="file" type="button" data-src="photos/example-2.svg" data-name="example-2.jpg" data-alt="[PLACEHOLDER] describe the photo">
+            <img src="photos/example-2.svg" alt="" loading="lazy">
+            <span>example-2.jpg</span>
+          </button>
+          <button class="file" type="button" data-src="photos/example-3.svg" data-name="example-3.jpg" data-alt="[PLACEHOLDER] describe the photo">
+            <img src="photos/example-3.svg" alt="" loading="lazy">
+            <span>example-3.jpg</span>
+          </button>
+          <button class="file" type="button" data-src="photos/example-4.svg" data-name="example-4.jpg" data-alt="[PLACEHOLDER] describe the photo">
+            <img src="photos/example-4.svg" alt="" loading="lazy">
+            <span>example-4.jpg</span>
+          </button>
+          <button class="file" type="button" data-src="photos/example-5.svg" data-name="example-5.jpg" data-alt="[PLACEHOLDER] describe the photo">
+            <img src="photos/example-5.svg" alt="" loading="lazy">
+            <span>example-5.jpg</span>
+          </button>
+          <button class="file" type="button" data-src="photos/example-6.svg" data-name="example-6.jpg" data-alt="[PLACEHOLDER] describe the photo">
+            <img src="photos/example-6.svg" alt="" loading="lazy">
+            <span>example-6.jpg</span>
+          </button>
+        </div>
+        <p class="finder-hint">Double-click a photo to open it.</p>
       </div>
     </section>
+
+    <!-- The preview window that opens when you double-click a photo -->
+    <dialog class="preview" aria-label="Photo preview">
+      <div class="finder-bar">
+        <span class="dots"><button type="button" class="close-dot" aria-label="Close"></button><i></i><i></i></span>
+        <span class="finder-title preview-name"></span>
+        <span class="finder-count"></span>
+      </div>
+      <img class="preview-img" src="" alt="">
+    </dialog>
+
+    <script src="photos.js"></script>
 
   </main>
 
