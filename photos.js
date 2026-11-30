@@ -54,4 +54,3 @@ document.querySelectorAll('.js-close').forEach(function (b) { b.addEventListener
 preview.querySelector('.js-preview-close').addEventListener('click', function () { preview.close(); });
 preview.addEventListener('click', function (e) { if (e.target === preview) preview.close(); });
 
-if (isTouch) document.querySelector('.desk-hint').textContent = 'Tap the folder to open it.';
