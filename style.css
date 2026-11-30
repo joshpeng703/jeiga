@@ -130,7 +130,7 @@ footer {
 .finder {
   display: grid;
   grid-template-columns: 190px 1fr;
-  height: 480px;
+  height: 540px;
   border-radius: 10px;
   overflow: hidden;
   background: var(--win);
