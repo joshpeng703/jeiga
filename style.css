@@ -185,7 +185,5 @@ nav a.current { font-weight: bold; text-decoration: none; color: var(--text); }
 
 /* The hidden text, shown instantly below when clicked */
 .expand-body {
-  padding: 1em 0 0 1em;
-  border-left: 2px solid #e6e3dd;
-  margin-top: 0.75em;
+  margin-top: 1.25em;
 }
